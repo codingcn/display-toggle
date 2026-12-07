@@ -11,22 +11,24 @@ struct CLIOutputDisplay: Codable {
 
 func printHelp() {
     let text = """
-    display-toggle - macOS 外接显示器软开关命令行工具
+    dt (display-toggle) - macOS 外接显示器软开关命令行工具
 
     用法:
-      display-toggle status [--json]      查看所有显示器状态
-      display-toggle off [ID|名称]        软关闭所有（或指定）外接显示器
-      display-toggle on [ID|名称]         软开启所有（或指定）已关闭的外接显示器
-      display-toggle toggle [ID|名称]     一键切换外接显示器开关状态
-      display-toggle test [秒数]          安全测试：软关闭后自动恢复（默认 3 秒）
-      display-toggle reset                清除已断开的离线记录
-      display-toggle help                 显示此帮助信息
+      dt [s|status] [--json]      查看所有显示器状态（默认）
+      dt off|0 [ID|名称]          软关闭所有（或指定）外接显示器
+      dt on|1  [ID|名称]          软开启所有（或指定）已关闭的外接显示器
+      dt t|toggle [ID|名称]       一键切换外接显示器开关状态
+      dt test [秒数]              安全测试：软关闭后自动恢复（默认 3 秒）
+      dt reset                    清除已断开的离线记录
+      dt help                     显示此帮助信息
 
     示例:
-      display-toggle toggle
-      display-toggle off "Mi monitor"
-      display-toggle on 3
-      display-toggle status --json
+      dt                          查看状态
+      dt t                        一键开关外接屏
+      dt off                      软关闭外接屏
+      dt on                       软开启外接屏
+      dt off "Mi monitor"         按名称关闭指定外接屏
+      dt s --json                 JSON 格式输出
     """
     print(text)
 }
@@ -75,12 +77,12 @@ func runCLI() -> Int32 {
             printHelp()
             return 0
 
-        case "status", "list", "ls":
+        case "s", "status", "list", "ls":
             let asJSON = args.contains("--json")
             printStatus(asJSON: asJSON)
             return 0
 
-        case "off", "disable":
+        case "off", "0", "disable":
             let query = args.dropFirst().first
             let affected = try manager.disableExternal(query: query)
             if affected.isEmpty {
@@ -92,7 +94,7 @@ func runCLI() -> Int32 {
             }
             return 0
 
-        case "on", "enable":
+        case "on", "1", "enable":
             let query = args.dropFirst().first
             let affected = try manager.enableExternal(query: query)
             if affected.isEmpty {
@@ -104,7 +106,7 @@ func runCLI() -> Int32 {
             }
             return 0
 
-        case "toggle":
+        case "t", "toggle":
             let query = args.dropFirst().first
             let (turnedOn, affected) = try manager.toggleExternal(query: query)
             let action = turnedOn ? "已软开启" : "已软关闭"

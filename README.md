@@ -1,6 +1,6 @@
 # DisplayToggle
 
-纯 Swift 零依赖的 macOS 外接显示器软开关工具，包含**菜单栏小工具 (`DisplayToggle.app`)** 与 **命令行工具 (`display-toggle`)**。
+纯 Swift 零依赖的 macOS 外接显示器软开关工具，包含**菜单栏小工具 (`DisplayToggle.app`)** 与 **命令行工具 (`dt` / `display-toggle`)**。
 
 ## 工作原理
 
@@ -28,17 +28,19 @@ chmod +x build.sh
 
 安装完成后：
 - 菜单栏应用位于 `/Applications/DisplayToggle.app`
-- 命令行工具位于 `/opt/homebrew/bin/display-toggle`（或 `/usr/local/bin`、`~/.local/bin`）
+- 命令行工具位于 `/opt/homebrew/bin/dt`（同时提供 `display-toggle` 软链接兼容，备选路径 `/usr/local/bin` 或 `~/.local/bin`）
 
 ## 命令行用法
 
 ```bash
-display-toggle status           # 查看所有显示器状态
-display-toggle status --json    # JSON 格式输出（方便接入脚本 / Raycast）
-display-toggle off              # 软关闭所有外接显示器
-display-toggle on               # 软开启所有已关闭的外接显示器
-display-toggle toggle           # 一键切换外接显示器开关
-display-toggle off "Mi monitor" # 按名称（或 ID）关闭指定外接屏
-display-toggle test 3           # 安全测试：软关闭 3 秒后自动恢复
-display-toggle reset            # 清除已拔线显示器的离线记录
+dt                   # 查看所有显示器状态（等同 dt s / dt status）
+dt s --json          # JSON 格式输出（方便接入脚本 / Raycast）
+dt t                 # 一键切换外接显示器开关（等同 dt toggle）
+dt off               # 软关闭所有外接显示器（等同 dt 0）
+dt on                # 软开启所有已关闭的外接显示器（等同 dt 1）
+dt off "Mi monitor"  # 按名称（或 ID）关闭指定外接屏
+dt test 3            # 安全测试：软关闭 3 秒后自动恢复
+dt reset             # 清除已拔线显示器的离线记录
 ```
+
+> `display-toggle` 作为兼容别名同样可用。
