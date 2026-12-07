@@ -5,10 +5,11 @@ ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 BUILD_DIR="$ROOT_DIR/build"
 APP_BUNDLE="$BUILD_DIR/DisplayToggle.app"
 APP_MACOS_DIR="$APP_BUNDLE/Contents/MacOS"
+APP_RES_DIR="$APP_BUNDLE/Contents/Resources"
 CLI_BIN="$BUILD_DIR/dt"
 
 rm -rf "$BUILD_DIR"
-mkdir -p "$APP_MACOS_DIR"
+mkdir -p "$APP_MACOS_DIR" "$APP_RES_DIR"
 
 echo "==> 编译 CLI: dt (兼容别名 display-toggle)"
 swiftc -O \
@@ -29,6 +30,9 @@ swiftc -O \
   -o "$APP_MACOS_DIR/DisplayToggle"
 
 cp "$ROOT_DIR/Resources/Info.plist" "$APP_BUNDLE/Contents/Info.plist"
+if [[ -f "$ROOT_DIR/Resources/AppIcon.icns" ]]; then
+  cp "$ROOT_DIR/Resources/AppIcon.icns" "$APP_RES_DIR/AppIcon.icns"
+fi
 codesign --force --deep --sign - "$APP_BUNDLE" >/dev/null 2>&1 || true
 codesign --force --sign - "$CLI_BIN" >/dev/null 2>&1 || true
 ln -sf "dt" "$BUILD_DIR/display-toggle"
@@ -43,6 +47,7 @@ if [[ "${1:-}" == "--install" ]]; then
   pkill -x DisplayToggle 2>/dev/null || true
   rm -rf "/Applications/DisplayToggle.app"
   cp -R "$APP_BUNDLE" "/Applications/DisplayToggle.app"
+  touch "/Applications/DisplayToggle.app"
 
   if [[ -w "/opt/homebrew/bin" ]]; then
     BIN_DIR="/opt/homebrew/bin"

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Resources/AppIcon.png" width="128" alt="DisplayToggle Icon" />
+</p>
+
 # DisplayToggle
 
 纯 Swift 零依赖的 macOS 外接显示器软开关工具，包含**菜单栏小工具 (`DisplayToggle.app`)** 与 **命令行工具 (`dt` / `display-toggle`)**。
